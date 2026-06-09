@@ -3,7 +3,7 @@
 from datetime import date
 import csv
 import json
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 
 def view_expenses():
@@ -33,7 +33,14 @@ def add_expenses():
                 print("Category is not recoginised, Please try again !")
                 continue
             description = input("Add any description or note or leave it blank:  ")
-            amount = Decimal(input("Enter your spent amount: "))
+            while True:
+                try:
+                    amount = Decimal(input("Enter your spent amount: "))
+                except (ValueError, InvalidOperation):
+                    print(("Please enter numbers only !!!").title())
+                    continue
+                break
+
             recording_time = date.today()
             record = {
                 "Category": category,
@@ -58,9 +65,6 @@ def add_expenses():
             continue
         except KeyboardInterrupt:
             print("Program was interupted by the user, Please try again !")
-            continue
-        except Exception as e:
-            print("Unexpected Error !")
             continue
 
 
